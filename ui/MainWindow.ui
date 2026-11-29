@@ -37,17 +37,17 @@
     <property name="title">
      <string>Меню</string>
     </property>
-    <addaction name="action"/>
-    <addaction name="action_2"/>
+    <addaction name="about"/>
+    <addaction name="settings"/>
    </widget>
    <addaction name="menu"/>
   </widget>
-  <action name="action">
+  <action name="about">
    <property name="text">
     <string>Справка</string>
    </property>
   </action>
-  <action name="action_2">
+  <action name="settings">
    <property name="text">
     <string>Настройки</string>
    </property>

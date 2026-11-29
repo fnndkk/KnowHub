@@ -1,5 +1,11 @@
-from PyQt6.QtWidgets import QPushButton, QMenu
 from PyQt6.QtCore import QPoint
+from PyQt6.QtWidgets import QPushButton, QMenu
+
+from dialogs.addURL import AddURL
+from dialogs.addFile import AddFile
+from dialogs.addImg import AddImg
+from dialogs.addText import AddText
+
 
 class AddButton(QPushButton):
     def __init__(self, parent=None):
@@ -18,15 +24,16 @@ class AddButton(QPushButton):
 
         menu.exec(self.mapToGlobal(QPoint(0, 0)))
 
-
     def choice(self, action):
         if action.text() == 'Текст':
-            print('text')
+            dialog = AddText(self)
+            dialog.exec()
         elif action.text() == 'Изображение':
-            print('pic')
+            dialog = AddImg(self)
+            dialog.exec()
         elif action.text() == 'Ссылка':
-            print('url')
+            dialog = AddURL(self)
+            dialog.exec()
         else:
-            print('file')
-
-
+            dialog = AddFile(self)
+            dialog.exec()

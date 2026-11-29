@@ -1,18 +1,29 @@
-from PyQt6.QtWidgets import QApplication, QMainWindow, QSizePolicy
-from PyQt6.QtCore import Qt
-from PyQt6 import uic
 import sys
+from tkinter import dialog
 
-from widgets.addButton import AddButton
-from widgets.sideBar import SideBar
-from widgets.mainContent import MainContent
+from PyQt6 import uic
+from PyQt6.QtWidgets import QApplication, QMainWindow
 
+from dialogs.settings import Settings
+from dialogs.about import About
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         uic.loadUi("../ui/MainWindow.ui", self)
 
+        self.settings.triggered.connect(self.change_settings)
+        self.about.triggered.connect(self.about_knowhub)
+
+    def change_settings(self):
+        dialog = Settings()
+        dialog.exec()
+
+    def about_knowhub(self):
+        dialog = About()
+        self.statusbar.showMessage("Здесь будут сообщения об ошибках")
+        dialog.exec()
+        self.statusbar.showMessage('')
 
 
 
